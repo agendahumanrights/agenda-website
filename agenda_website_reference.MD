@@ -4,7 +4,7 @@
 > **Source of truth:** application code. Requirements and older docs describe intended or planned behavior; this file describes verified implementation.  
 > **Do not treat scaffolding as completed features.**
 
-**Last updated:** 2026-11-24 (Share menu always below)  
+**Last updated:** 2026-12-27 (Timeline dotted connectors removed)  
 **Inspection basis:** Checked-in source under the repository root. DB migrate/admin bootstrap depend on local `.env` (gitignored).
 
 ---
@@ -503,7 +503,7 @@ No logout route or working login form exists.
 | `MediaGallery` | Client: main+gallery images (deduped by media id); frame uses full-bleed `object-cover` (lightbox keeps `object-contain`); centered thumb row (`w-max min-w-full justify-center`) with horizontal scroll when needed; prev/next, counter, fullscreen, keyboard/swipe, RTL-aware; omits when empty |
 | `YouTubeEmbed` | Shared responsive 16:9 iframe via `youtube-nocookie.com` from validated video ID; optional heading; lazy by default; omits when URL invalid |
 | `YouTubeUrlField` | Admin Media-card control: URL input (LTR), live preview, remove; used by Publication/Event forms |
-| `ArticleMarkdown` / `MarkdownContent` | Shared safe GFM renderer; `.article-prose` + **justified** pub/event body; on `lang="ar"` / `[dir="rtl"]` → **Cairo** MD headings + **IBM Plex** body (18/17px, lh 1.7); writers `.article-prose--align-start`; optional `arabicArticleFont`; inline images http(s) + `/api/media/…`; captions/code/tables preserved |
+| `ArticleMarkdown` / `MarkdownContent` | Shared safe GFM renderer; `.article-prose` + **justified** pub/event body with **first-line indent** (`text-indent: 1.75em`); on `lang="ar"` / `[dir="rtl"]` → **Cairo** MD headings + **IBM Plex** body (18/17px, lh 1.7); writers `.article-prose--align-start`; optional `arabicArticleFont`; inline images http(s) + `/api/media/…`; captions/code/tables stay flush |
 | `MarkdownEditor` | Admin toolbar editor (Write/Preview/Split, expand, help, undo/redo); Preview/Split use same `.article-prose` justify as public (Publication/Event); `alignStartPreview` for Writer bios; Image **upload** or URL via `MarkdownImageDialog` on Publication/Event; selection snapshotted; optional paste/drop upload |
 | `MarkdownImageDialog` | Insert-image dialog: Upload (MediaDropzone + progress) or URL; alt + optional caption; disables Insert until upload completes |
 | `lib/markdown-editor.ts` | Pure Markdown textarea transforms + `markdownToPlainText` for excerpts; `insertImage` places block images on their own lines |
@@ -519,7 +519,7 @@ No logout route or working login form exists.
 | `AboutContentBlock` / `IllustrationPanel` / `AccentHeading` | Shared two-column layout, white illustration card with decorative circles, blue vertical accent |
 | `AboutIllustrations` | Vision/Mission use `public/images/about/{vision,mission}-agenda.jpg` via `next/image` (decorative, `aria-hidden`) |
 | `AboutIcons` | Timeline + value icon SVGs (no icon package) |
-| `AboutTimeline` | Alternating vertical timeline (center spine on `lg+`, start-side spine on mobile); used for Strategic Goals + Program Areas; both sides `text-align: start` (EN left / AR right); `.about-timeline*` CSS in `globals.css` |
+| `AboutTimeline` | Alternating vertical timeline (center spine on `lg+`, start-side spine on mobile); used for Strategic Goals + Program Areas; both sides `text-align: start` (EN left / AR right); desktop nodes use a curved `::after` loop only (no dotted connectors); `.about-timeline*` CSS in `globals.css` |
 | `StrategicPositioningSection` | Editorial two-paragraph statement on soft blue wash |
 | `ValuesSection` | Responsive 1→2 column value cards (icon, number, title, full description) |
 | `PublicationAuthors` / `PublicationAuthor` | Detail authors block: one author = classic portrait row; multiple = “Written by” + wrapping compact rows with profile links |
@@ -950,7 +950,7 @@ Same editorial pattern without author/PDF. Visitor-facing date is `eventDate`. P
 - **Image cap (publications & events):** `MEDIA_LIMITS.maxImagesPerItem` default **10** total (1 main + up to 9 gallery), overridable via `UPLOAD_MAX_IMAGES_PER_ITEM`. Enforced in Zod create schemas, publication/event services (`assertContentImageCountAllowed`), and admin forms (counter, disable upload at limit, reject multi-select over remaining capacity). Existing over-limit records are grandfathered: saves may keep or reduce count, never auto-delete media, and cannot add more until under the cap. Replacing the main image does not change the count.
 - **YouTube (optional, one per item):** nullable `youtubeUrl` on Publication and Event. Shared `src/lib/youtube.ts` parses watch/youtu.be/embed/shorts (+ query params), normalizes to canonical watch URL, embeds via `youtube-nocookie.com`. Zod `optionalYoutubeUrlSchema` + admin `YouTubeUrlField` + public `YouTubeEmbed` (gallery → video → Markdown). Does **not** count toward the image cap; no video file storage.
 - Detail galleries use structured `images` with localized alt; list cards use cover `<img>`. Public `MediaGallery` unchanged (works with 1–10+ images).
-- Markdown: shared toolbar editor in admin; sanitized GFM for admin preview and public detail bodies (same `.article-prose` styles, including automatic justified paragraphs on publication/event descriptions).
+- Markdown: shared toolbar editor in admin; sanitized GFM for admin preview and public detail bodies (same `.article-prose` styles, including automatic justified paragraphs and first-line indent on publication/event descriptions).
 - Publication PDF: View/Download buttons under share controls; same-origin media route supports `?download=1`; cross-origin R2 public URLs need bucket CORS GET (see `CLOUDFLARE_R2_STORAGE.md`).
 
 ### Search and filtering
@@ -1167,6 +1167,18 @@ Open `http://localhost:3000`.
 ---
 
 ## K. Change history
+
+### 2026-12-27 — About timeline dotted connectors removed
+
+- Removed the dotted `::before` lines from `.about-timeline-node` so they no longer run into start-aligned headings/copy (Strategic Goals + Program Areas). Spine, nodes, and curved connectors remain.
+- Validated: at 1280px, EN and AR `/about` timelines (goals + programs) report `::before` `content: none`, ~28px heading-to-node gap, no overlap. Cursor browser panel is narrower than `lg`, so the desktop layout was checked via emulated width.
+
+### 2026-12-27 — Paragraph first-line indent
+
+- `.article-prose p` (publication/event/writer Markdown, EN/AR, public + admin preview): `text-indent: 1.75em`. List-item, table, caption, and heading-as-`p` stay flush.
+- About Us body copy uses `.page-para` (vision/mission, positioning, timelines, values). Founder biographies split on blank lines into indented paragraphs.
+- Cards, hero overlays, footer, nav, and admin form controls are unchanged.
+- Validated: CSS + component class updates; browser check on publication detail.
 
 ### 2026-11-24 — Detail pages: full-bleed hero slider
 

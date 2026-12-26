@@ -52,7 +52,7 @@ export function ValuesSection({ title, items, className }: Props) {
                   </h3>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-pretty text-zinc-700 sm:text-[0.95rem] sm:leading-[1.7]">
+              <p className="page-para text-sm leading-relaxed text-pretty text-zinc-700 sm:text-[0.95rem] sm:leading-[1.7]">
                 {item.description}
               </p>
             </li>

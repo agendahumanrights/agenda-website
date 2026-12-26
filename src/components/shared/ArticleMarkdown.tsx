@@ -15,8 +15,9 @@ type Props = {
 
 /**
  * Safe Markdown with editorial article typography.
- * Body paragraphs use justified alignment via `.article-prose` (opt out with
- * `.article-prose--align-start`). Arabic uses Cairo headings + IBM Plex body.
+ * Body paragraphs use justified alignment and first-line indent via
+ * `.article-prose` (opt out of justify with `.article-prose--align-start`).
+ * Arabic uses Cairo headings + IBM Plex body.
  */
 export function ArticleMarkdown({
   source,

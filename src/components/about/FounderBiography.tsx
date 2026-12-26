@@ -49,6 +49,9 @@ export function FounderBiography({
   const area = founder.professionalArea?.trim() || null;
   const email = founder.email?.trim() || null;
   const biography = founder.biography?.trim() || null;
+  const biographyParagraphs = biography
+    ? biography.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean)
+    : [];
 
   return (
     <article
@@ -84,10 +87,17 @@ export function FounderBiography({
           </p>
         ) : null}
 
-        {biography ? (
-          <p className="ar-body mt-4 whitespace-pre-wrap text-base leading-[1.7] text-pretty text-zinc-700 sm:mt-5 sm:text-[1.0625rem] sm:leading-[1.75]">
-            {biography}
-          </p>
+        {biographyParagraphs.length > 0 ? (
+          <div className="mt-4 space-y-3 sm:mt-5 sm:space-y-3.5">
+            {biographyParagraphs.map((paragraph, index) => (
+              <p
+                key={`${index}-${paragraph.slice(0, 24)}`}
+                className="page-para ar-body whitespace-pre-wrap text-base leading-[1.7] text-pretty text-zinc-700 sm:text-[1.0625rem] sm:leading-[1.75]"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
         ) : null}
 
         {email ? (

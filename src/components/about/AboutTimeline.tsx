@@ -75,7 +75,7 @@ export function AboutTimeline({
                   <h3 className="font-editorial text-lg font-semibold tracking-tight text-balance text-zinc-900 sm:text-xl">
                     {item.title}
                   </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-pretty text-zinc-700 sm:text-[0.975rem] sm:leading-[1.7] lg:max-w-sm xl:max-w-md">
+                  <p className="page-para mt-3 max-w-md text-sm leading-relaxed text-pretty text-zinc-700 sm:text-[0.975rem] sm:leading-[1.7] lg:max-w-sm xl:max-w-md">
                     {item.description}
                   </p>
                 </div>

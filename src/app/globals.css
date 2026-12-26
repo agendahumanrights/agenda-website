@@ -277,6 +277,26 @@ body {
   text-align-last: start;
   text-justify: inter-word;
   text-wrap: pretty;
+  text-indent: 1.75em;
+}
+
+/* Keep heading-as-paragraph, captions, and table cells flush. */
+.article-prose :where(.article-prose-h6),
+.article-prose :where(figcaption),
+.article-prose :where(th),
+.article-prose :where(td),
+.article-prose :where(td p),
+.article-prose :where(th p),
+.article-prose :where(li > p) {
+  text-indent: 0;
+}
+
+/**
+ * Public page body paragraphs (About, founders, etc.).
+ * Publication/event Markdown uses `.article-prose p` above.
+ */
+.page-para {
+  text-indent: 1.75em;
 }
 
 /* LTR English: light hyphenation to reduce large justify gaps. */
@@ -661,24 +681,6 @@ body {
     border-inline-end: none;
     border-block-start: none;
     transform: translateY(-15%) rotate(0deg);
-  }
-
-  .about-timeline-item--end .about-timeline-node::before,
-  .about-timeline-item--start .about-timeline-node::before {
-    content: "";
-    position: absolute;
-    top: calc(50% + 1.15rem);
-    width: min(5.5rem, 18vw);
-    border-block-start: 2px dotted color-mix(in srgb, var(--brand-blue) 28%, white);
-    pointer-events: none;
-  }
-
-  .about-timeline-item--end .about-timeline-node::before {
-    inset-inline-start: calc(100% + 1.15rem);
-  }
-
-  .about-timeline-item--start .about-timeline-node::before {
-    inset-inline-end: calc(100% + 1.15rem);
   }
 }
 
